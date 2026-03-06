@@ -1,0 +1,151 @@
+/* Global Styles & Shared UI Components */
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* iOS/Mac fluid animations */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.98) translateY(12px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.animate-fluid {
+    opacity: 0;
+}
+
+.animate-fluid.animate-in {
+    animation: fadeInScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animation-delay-100 {
+    animation-delay: 0.1s;
+}
+
+.animation-delay-200 {
+    animation-delay: 0.2s;
+}
+
+.animation-delay-300 {
+    animation-delay: 0.3s;
+}
+
+/* Nav Link Hover Animation */
+.nav-link {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 50%;
+    background-color: #0f1729; /* text-primary */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-50%);
+    border-radius: 9999px;
+}
+
+.dark .nav-link::after {
+    background-color: white;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Floating Home Button */
+#home-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 1.25rem;
+    color: #0f1729;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#home-btn:hover {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.2);
+}
+
+/* Floating PQR Button */
+#pqr-floating-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    background: rgba(15, 23, 41, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#pqr-floating-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    background: rgba(15, 23, 41, 0.95);
+}
+
+#pqr-floating-btn .pulse {
+    position: relative;
+    display: flex;
+    height: 8px;
+    width: 8px;
+}
+
+#pqr-floating-btn .pulse-ping {
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    border-radius: 9999px;
+    background-color: #34d399; /* Emerald-400 */
+    opacity: 0.75;
+}
+
+#pqr-floating-btn .pulse-dot {
+    position: relative;
+    border-radius: 9999px;
+    height: 8px;
+    width: 8px;
+    background-color: #10b981; /* Emerald-500 */
+}
+
+@keyframes ping {
+    75%, 100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
